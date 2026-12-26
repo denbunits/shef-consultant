@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шеф-консультант — меню, ТТК и фудкост для вашего заведения</title>
+<meta name="description" content="Удалённо: разработка меню, технологические карты, расчёт себестоимости и фудкоста, аудит кухни. Шеф-повар с практикой действующего производства.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --emerald:#0c4433; --deep:#072b20; --green:#1d7a5a; --ink:#13241d;
+    --gold:#f2b72e; --gold-2:#ffd35c; --coral:#ff6b3d; --coral-2:#ff8b5c;
+    --butter:#fff1c2; --peach:#ffe1d0; --mint:#d9f1e3; --sky:#d7eef3;
+    --cream:#fbf3e1; --paper:#fffdf6; --line:#e7dcc2; --muted:#63736c;
+    --ok:#2f8f5b; --warn:#c9a227; --bad:#b8453a;
+    --shadow:0 22px 46px rgba(12,68,51,.16); --shadow-sm:0 8px 22px rgba(12,68,51,.09);
+    --r:20px;
+    --display:"Playfair Display", Georgia, "Times New Roman", serif;
+    --body:"Manrope", "Segoe UI", Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:86px}
+  body{margin:0;overflow-x:hidden;background:var(--cream);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;
+    background-image:url("pattern-bg.svg"), radial-gradient(rgba(12,68,51,.07) 1px, transparent 1px);background-size:420px 420px, 22px 22px}
+  h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:.1px;margin:0}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;position:relative}
+  section{padding:84px 0}
+  .kicker{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#2a1d02;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px;font-weight:800;padding:7px 14px;border-radius:999px;transform:rotate(-1.6deg)}
+  .h2{font-size:46px;line-height:1.1;color:var(--emerald);margin-bottom:14px}
+  .h2 .hl{position:relative;white-space:nowrap}
+  .h2 .hl::after{content:"";position:absolute;left:-2%;right:-2%;bottom:4px;height:12px;background:var(--coral-2);opacity:.55;border-radius:6px;z-index:-1;transform:rotate(-1deg)}
+  .sub{color:var(--muted);max-width:700px;margin:0 0 38px;font-size:17px}
+  a{color:inherit}
+
+  /* ---------- buttons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 28px;border-radius:999px;text-decoration:none;font-size:15px;letter-spacing:.01em;font-weight:700;cursor:pointer;border:0;transition:.18s;font-family:var(--body);white-space:nowrap}
+  .btn svg{width:17px;height:17px;flex:none}
+  .btn.coral{background:var(--coral);color:#fff;box-shadow:0 8px 0 #c94a20;transform:translateY(-2px)}
+  .btn.coral:hover{filter:brightness(1.06);transform:translateY(-3px);box-shadow:0 10px 0 #c94a20}
+  .btn.coral:active{transform:translateY(2px);box-shadow:0 2px 0 #c94a20}
+  .btn.gold{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#2a1d02;box-shadow:0 8px 0 #c08b12}
+  .btn.gold:hover{filter:brightness(1.05)}
+  .btn.dark{background:var(--emerald);color:#fbf3e1}
+  .btn.dark:hover{background:var(--green)}
+  .btn.ghost{border:2px solid rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.06)}
+  .btn.ghost:hover{border-color:var(--gold-2);background:rgba(255,255,255,.12)}
+  .btn.outline{border:2px solid var(--emerald);color:var(--emerald);background:transparent}
+  .btn.outline:hover{background:rgba(12,68,51,.07)}
+  .btn.sm{padding:11px 20px;font-size:14px}
+
+  /* ---------- header ---------- */
+  header.site{position:sticky;top:0;z-index:60;background:rgba(7,43,32,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:2px solid var(--gold)}
+  header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:18px}
+  .brand{display:flex;align-items:center;gap:12px;font-family:var(--display);font-size:19px;letter-spacing:.04em;color:#fdf6e3;text-decoration:none}
+  .brand svg{width:42px;height:42px;flex:none}
+  .nav{display:flex;gap:24px}
+  .nav a{color:#efe7d2;text-decoration:none;font-size:14px;font-weight:600;opacity:.86;transition:.15s}
+  .nav a:hover{opacity:1;color:var(--gold-2)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;background:radial-gradient(900px 520px at 90% -10%, #1f8362 0%, transparent 60%), radial-gradient(700px 500px at -10% 110%, #124d3a 0%, transparent 60%), var(--deep);color:#f7f1df;overflow:hidden;padding:70px 0 110px}
+  .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(242,183,46,.16) 1.4px, transparent 1.6px);background-size:26px 26px;pointer-events:none}
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .hero .kicker{font-size:19px;font-weight:800;padding:13px 26px;letter-spacing:.14em;margin-bottom:22px}
+  .hero h1{font-size:64px;line-height:1.03;margin-bottom:22px;font-weight:700}
+  .hero h1 .u{position:relative;font-style:italic;color:var(--gold-2);white-space:nowrap}
+  .hero h1 .u svg{position:absolute;left:0;right:0;bottom:-12px;width:100%;height:14px}
+  .hero p.lead{font-size:18px;color:#d9d3be;max-width:540px;margin:0 0 32px}
+  .hero .btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px}
+  .chips{display:flex;gap:10px;flex-wrap:wrap}
+  .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:999px;background:rgba(255,253,246,.1);border:1px solid rgba(255,255,255,.16);color:#f2ead4;font-size:13px;font-weight:600}
+  .chip b{color:var(--gold-2)}
+
+  .hero-visual{position:relative}
+  .blob{position:relative;aspect-ratio:1/0.94;border-radius:46% 54% 58% 42% / 44% 46% 54% 56%;overflow:hidden;box-shadow:0 34px 70px rgba(0,0,0,.45);animation:blob 12s ease-in-out infinite}
+  .blob img{width:100%;height:100%;object-fit:cover;display:block}
+  .blob::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 3px rgba(242,183,46,.55);border-radius:inherit;pointer-events:none}
+  @keyframes blob{0%,100%{border-radius:46% 54% 58% 42% / 44% 46% 54% 56%}50%{border-radius:54% 46% 44% 56% / 52% 55% 45% 48%}}
+  .rot{position:absolute;top:-26px;right:-6px;width:118px;height:118px;animation:spin 22s linear infinite;z-index:3}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .sticker{position:absolute;background:var(--paper);color:var(--ink);border-radius:14px;box-shadow:var(--shadow);padding:12px 16px;display:flex;align-items:center;gap:12px;z-index:3}
+  .sticker .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+  .sticker small{display:block;font-size:11px;color:var(--muted);letter-spacing:.07em;text-transform:uppercase;font-weight:700}
+  .sticker b{font-size:16px;color:var(--emerald);font-family:var(--display);font-weight:700}
+  .sticker.s1{top:20px;left:-26px;transform:rotate(-5deg)}
+  .sticker.s1 .ic{background:var(--mint);color:var(--ok)}
+  .sticker.s2{bottom:12px;right:-14px;transform:rotate(4deg)}
+  .sticker.s2 .ic{background:var(--butter);color:#8a6200}
+  /* ---------- experience ---------- */
+  .expgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .exp{border:2px solid var(--deep);border-radius:20px;padding:22px 18px;box-shadow:0 8px 0 rgba(7,43,32,.9);display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+  .exp:nth-child(1){background:var(--mint)}
+  .exp:nth-child(2){background:var(--peach)}
+  .exp:nth-child(3){background:var(--butter)}
+  .exp:nth-child(4){background:var(--sky)}
+  .exp:nth-child(5){background:#f3e6d8}
+  .exp .logo{width:100%;height:112px;border-radius:14px;background:#fff;border:2px solid var(--deep);display:flex;align-items:center;justify-content:center;padding:8px 10px}
+  .exp .logo img{width:100%;height:100%;object-fit:contain;display:block}
+  .exp b{font-family:var(--display);font-size:20px;line-height:1.2;color:var(--emerald);font-weight:700}
+  .exp span{font-size:12.5px;color:#43524b;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+  .guild{position:relative;margin-top:26px;display:flex;align-items:center;gap:28px;background:radial-gradient(600px 260px at 88% 50%, #1c6a51 0%, transparent 62%), var(--deep);color:#f7f1df;border:3px solid var(--gold);border-radius:24px;padding:30px 34px;box-shadow:0 12px 0 rgba(7,43,32,.9), 0 26px 50px rgba(7,43,32,.24);overflow:hidden;text-decoration:none;cursor:pointer;transition:transform .18s ease, box-shadow .18s ease}
+  .guild:hover{transform:translateY(-4px);box-shadow:0 16px 0 rgba(7,43,32,.9), 0 34px 60px rgba(7,43,32,.3)}
+  .guild:hover .guild-logo{transform:scale(1.04)}
+  .guild-logo{transition:transform .18s ease}
+  .guild .g-go{position:relative;z-index:1;flex:none;display:inline-flex;align-items:center;gap:7px;background:var(--gold);color:#2a1d02;font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:11px 16px;border-radius:999px;white-space:nowrap;transition:.18s}
+  .guild .g-go svg{width:15px;height:15px}
+  .guild:hover .g-go{background:#fff}
+  .guild::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(242,183,46,.18) 1.4px, transparent 1.6px);background-size:22px 22px;pointer-events:none}
+  .guild-logo{position:relative;z-index:1;background:#fff;border-radius:18px;padding:16px 22px;flex:none;box-shadow:0 10px 24px rgba(0,0,0,.35);display:grid;place-items:center}
+  .guild-logo img{display:block;height:78px;width:auto}
+  .guild-txt{position:relative;z-index:1;flex:1;min-width:0}
+  .guild-txt .g-k{display:inline-block;background:var(--gold);color:#2a1d02;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;padding:6px 12px;border-radius:999px;margin-bottom:10px;transform:rotate(-1.4deg)}
+  .guild-txt b{display:block;font-family:var(--display);font-size:31px;line-height:1.12;color:#fff;font-weight:700}
+  .guild-txt b em{color:var(--gold-2);font-style:italic}
+  .guild-txt span.g-sub{display:block;font-size:14px;color:#cfc8b2;font-weight:600;margin-top:8px;letter-spacing:.02em}
+  .guild .g-seal{position:relative;z-index:1;flex:none;width:104px;height:104px;border-radius:50%;border:2px dashed var(--gold);display:grid;place-items:center;text-align:center;color:var(--gold-2);font-family:var(--display);font-size:12px;line-height:1.15;letter-spacing:.06em;text-transform:uppercase;padding:10px;transform:rotate(6deg)}
+  .guild .g-seal svg{width:26px;height:26px;margin-bottom:4px}
+  .chip-guild{background:#fff;color:var(--deep);border-color:#fff;padding:5px 14px 5px 7px}
+  .chip-guild img{height:24px;width:auto;display:block}
+
+  /* ---------- explainer (анимированная лента) ---------- */
+  .explainer{background:var(--gold);border-top:2px solid var(--deep);border-bottom:2px solid var(--deep);transform:rotate(-1.1deg) scale(1.015);margin-top:-28px;position:relative;z-index:7;box-shadow:0 8px 18px rgba(7,43,32,.22);padding:16px 0 12px}
+  .exp-inner{max-width:1080px;margin:0 auto;padding:0 22px}
+  .exp-viewport{overflow:hidden;padding:4px 0 6px}
+  .exp-track{display:flex;transition:transform .6s cubic-bezier(.65,.05,.35,1)}
+  .exp-slide{flex:0 0 100%;display:flex;align-items:center;gap:16px;background:var(--deep);color:#fff7e2;border-radius:999px;padding:10px 26px 10px 12px;border:2px solid #061e16;box-shadow:0 4px 0 rgba(6,30,22,.5)}
+  .exp-ico{width:46px;height:46px;border-radius:50%;background:var(--gold);color:#2a1d02;display:grid;place-items:center;flex:none}
+  .exp-ico svg{width:22px;height:22px}
+  .exp-txt{flex:1;min-width:0}
+  .exp-txt b{display:block;font-size:17px;font-weight:800;letter-spacing:.01em;line-height:1.25}
+  .exp-txt span{display:block;font-size:13px;color:#c9c2ad;font-weight:600}
+  .exp-step{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-2);font-weight:800;white-space:nowrap}
+  .exp-dots{display:flex;justify-content:center;gap:8px;margin-top:2px}
+  .exp-dot{width:26px;height:5px;border-radius:3px;border:0;background:rgba(7,43,32,.28);cursor:pointer;padding:0;transition:.2s}
+  .exp-dot.on{background:var(--deep);width:38px}
+
+  /* ---------- stats ---------- */
+  .statbar{margin-top:60px;position:relative;z-index:6}
+  .statbar .inner{background:var(--paper);border:2px solid var(--deep);border-radius:24px;box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden}
+  .stat{padding:24px 28px;border-right:2px dashed var(--line);position:relative;text-align:center}
+  .stat:last-child{border-right:0}
+  .stat b{display:block;font-family:var(--display);font-size:34px;color:var(--emerald);font-weight:700;line-height:1.05}
+  .stat h4{font-family:var(--body);font-size:15px;font-weight:800;color:var(--emerald);margin:6px 0 3px;line-height:1.2}
+  .stat span{display:block;font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.4}
+  .stat:nth-child(1) b{color:var(--coral)}
+  .stat:nth-child(2) b{color:var(--green)}
+  .stat:nth-child(3) b{color:#b07a00}
+  .stat:nth-child(4) b{color:var(--emerald)}
+
+  /* ---------- gallery ---------- */
+  .gal-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+  .gal-tab{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--deep);background:var(--paper);color:var(--emerald);font:800 14px var(--body);padding:10px 18px;border-radius:999px;cursor:pointer;transition:.18s;box-shadow:0 4px 0 rgba(7,43,32,.85)}
+  .gal-tab:hover{transform:translateY(-2px)}
+  .gal-tab.on{background:var(--deep);color:var(--gold-2);box-shadow:0 4px 0 var(--gold)}
+  .gal-panel{display:none;grid-template-columns:1.22fr .78fr;gap:22px;align-items:stretch}
+  .gal-panel.on{display:grid}
+  .gal-grid{display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:190px 190px;gap:12px}
+  .gal-grid .gphoto.big{grid-row:span 2}
+  .gal-grid.two .gphoto{grid-row:span 2}
+  .gphoto{margin:0;position:relative;border:2px solid var(--deep);border-radius:18px;overflow:hidden;box-shadow:0 6px 0 rgba(7,43,32,.85);background:#0e2f25;cursor:zoom-in}
+  .gphoto img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+  .gphoto:hover img{transform:scale(1.06)}
+  .gphoto figcaption{position:absolute;left:10px;bottom:10px;background:rgba(7,43,32,.82);color:#fff7e2;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;letter-spacing:.02em}
+  .gal-desc{background:var(--paper);border:2px solid var(--deep);border-radius:20px;padding:24px;box-shadow:0 8px 0 rgba(7,43,32,.9);display:flex;flex-direction:column}
+  .gal-desc h3{font-size:24px;color:var(--emerald);margin-bottom:10px}
+  .gal-desc p{color:var(--muted);font-size:14.5px;margin:0 0 14px}
+  .gal-facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+  .gal-facts span{font-size:12px;font-weight:800;background:var(--butter);border:1.5px solid var(--deep);border-radius:999px;padding:5px 10px;color:var(--deep)}
+  .lightbox{position:fixed;inset:0;background:rgba(4,20,15,.92);display:none;align-items:center;justify-content:center;z-index:200;padding:24px;cursor:zoom-out}
+  .lightbox.on{display:flex}
+  .lightbox img{max-width:94vw;max-height:88vh;border-radius:14px;border:2px solid var(--gold);box-shadow:0 30px 60px rgba(0,0,0,.6)}
+  .lightbox .x{position:absolute;top:18px;right:22px;background:var(--gold);border:0;width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer;font-weight:700;color:#2a1d02}
+
+  /* ---------- works carousel ---------- */
+  .carousel{position:relative}
+  .car-view{overflow:hidden;border-radius:24px}
+  .car-track{display:flex;transition:transform .55s cubic-bezier(.65,.05,.35,1)}
+  .car-slide{flex:0 0 100%;display:grid;grid-template-columns:.92fr 1.08fr;gap:26px;align-items:center;background:var(--paper);border:2px solid var(--deep);border-radius:24px;padding:26px;box-shadow:0 10px 0 rgba(7,43,32,.9)}
+  .car-pic{border:2px solid var(--deep);border-radius:18px;overflow:hidden;background:#fff;display:grid;place-items:center;height:480px;padding:10px;cursor:zoom-in}
+  .car-pic img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+  .car-tag{display:inline-block;background:var(--gold);color:#2a1d02;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;padding:6px 12px;border-radius:999px;transform:rotate(-1.4deg)}
+  .car-txt h3{font-size:30px;color:var(--emerald);line-height:1.15;margin:12px 0 10px}
+  .car-txt p{color:var(--muted);font-size:15.5px;margin:0 0 16px}
+  .car-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .car-chips span{font-size:12.5px;font-weight:800;background:var(--mint);border:1.5px solid var(--deep);border-radius:999px;padding:6px 12px;color:var(--deep)}
+  .car-arrow{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;border:2px solid var(--deep);background:var(--paper);color:var(--emerald);font-size:28px;line-height:1;cursor:pointer;box-shadow:0 4px 0 rgba(7,43,32,.85);z-index:5;display:grid;place-items:center;padding:0}
+  .car-arrow:hover{background:var(--gold)}
+  .car-arrow.prev{left:-14px} .car-arrow.next{right:-14px}
+  .car-dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
+  .car-dot{width:28px;height:6px;border-radius:4px;border:0;background:rgba(7,43,32,.22);cursor:pointer;padding:0;transition:.2s}
+  .car-dot.on{background:var(--deep);width:42px}
+
+  /* ---------- photoband ---------- */
+  .photoband{display:grid;grid-template-columns:1fr 1.25fr;border:2px solid var(--deep);border-radius:24px;overflow:hidden;box-shadow:0 10px 0 rgba(7,43,32,.9);background:var(--paper);margin-top:26px}
+  .pb-img{position:relative;min-height:230px}
+  .pb-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .pb-txt{padding:26px 30px;display:flex;flex-direction:column;justify-content:center}
+  .pb-tag{display:inline-block;align-self:flex-start;background:var(--gold);color:#2a1d02;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:999px;transform:rotate(-1.4deg)}
+  .pb-txt h3{font-family:var(--display);font-size:26px;color:var(--emerald);line-height:1.15;margin:12px 0 8px}
+  .pb-txt p{color:var(--muted);margin:0;font-size:15.5px}
+
+  /* ---------- ttk ---------- */
+  .ttk-grid{display:grid;grid-template-columns:1fr .85fr;gap:24px;align-items:stretch;margin-bottom:24px}
+  .ttk-list{background:var(--paper);border:2px solid var(--deep);border-radius:22px;padding:26px 28px;box-shadow:0 8px 0 rgba(7,43,32,.9)}
+  .ttk-list h3{font-family:var(--display);font-size:24px;color:var(--emerald);margin-bottom:10px}
+  .ttk-list ul{list-style:none;margin:0 0 14px;padding:0}
+  .ttk-list li{padding:7px 0 7px 28px;position:relative;font-size:15px}
+  .ttk-list li::before{content:"✓";position:absolute;left:0;top:8px;color:#2a1d02;background:var(--gold);width:18px;height:18px;border-radius:50%;font-size:11px;display:grid;place-items:center;font-weight:800;line-height:1}
+  .ttk-note{font-size:13px;color:var(--muted);font-weight:600;margin:0}
+  .ttk-car{position:relative}
+  .ttk-car-view{overflow:hidden;border-radius:18px}
+  .ttk-car-track{display:flex;transition:transform .55s cubic-bezier(.65,.05,.35,1)}
+  .ttk-pic{flex:0 0 100%;height:500px;min-height:0;max-height:560px;margin:0}
+  .ttk-pic img{object-fit:contain;background:#fff;padding:8px}
+  .ttk-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:2px solid var(--deep);background:var(--paper);color:var(--emerald);font-size:24px;line-height:1;cursor:pointer;box-shadow:0 4px 0 rgba(7,43,32,.85);z-index:5;display:grid;place-items:center;padding:0}
+  .ttk-arrow:hover{background:var(--gold)}
+  .ttk-arrow.prev{left:8px}
+  .ttk-arrow.next{right:8px}
+  .ttk-dots{display:flex;justify-content:center;gap:8px;margin-top:12px}
+  .ttk-dot{width:26px;height:6px;border-radius:4px;border:0;background:rgba(7,43,32,.22);cursor:pointer;padding:0;transition:.2s}
+  .ttk-dot.on{background:var(--deep);width:38px}
+  .ttk-prices{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .ttk-price{background:var(--paper);border:2px solid var(--deep);border-radius:18px;padding:20px;box-shadow:0 6px 0 rgba(7,43,32,.9);display:flex;flex-direction:column;gap:6px}
+  .ttk-price b{font-family:var(--display);font-size:20px;color:var(--emerald);line-height:1.2}
+  .ttk-price span{font-size:13px;color:var(--muted);flex:1}
+  .ttk-price strong{font-family:var(--display);font-size:26px;color:var(--emerald);font-weight:700}
+
+  /* ---------- pay ---------- */
+  .paygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .paycard{display:flex;flex-direction:column;gap:8px;background:var(--paper);border:2px solid var(--deep);border-radius:22px;padding:26px 24px;box-shadow:0 8px 0 rgba(7,43,32,.9)}
+  .paycard b{font-family:var(--display);font-size:24px;color:var(--emerald);line-height:1.15}
+  .paycard span{font-size:14px;color:var(--muted);flex:1}
+  .paycard strong{font-family:var(--display);font-size:28px;color:var(--emerald);font-weight:700}
+  .paynote{margin:18px 0 0;font-size:13px;color:var(--muted);font-weight:600}
+
+  /* ---------- tasks ---------- */
+  .tasks{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .task{position:relative;border-radius:22px;padding:28px 24px 22px;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);border:2px solid var(--deep);box-shadow:0 10px 0 var(--deep);transition:.18s;transform:translateY(-2px)}
+  .task:hover{transform:translateY(-6px);box-shadow:0 14px 0 var(--deep)}
+  .task.t1{background:var(--mint)}
+  .task.t2{background:var(--peach)}
+  .task.t3{background:var(--butter)}
+  .task.t4{background:var(--sky)}
+  .task .n{position:absolute;top:-14px;right:18px;background:var(--deep);color:var(--gold-2);font-family:var(--display);font-size:15px;padding:5px 12px;border-radius:999px;font-weight:700}
+  .task .ic{width:50px;height:50px;border-radius:14px;background:var(--paper);border:2px solid var(--deep);color:var(--emerald);display:grid;place-items:center;margin-bottom:18px}
+  .task .ic svg{width:23px;height:23px}
+  .task h3{font-size:22px;color:var(--emerald);margin-bottom:8px;line-height:1.2}
+  .task p{font-size:14px;color:#43524b;margin:0 0 18px;flex:1}
+  .task .foot{display:flex;justify-content:space-between;align-items:center;border-top:2px dashed rgba(7,43,32,.25);padding-top:14px}
+  .task .price{font-family:var(--display);font-size:20px;color:var(--emerald);font-weight:700}
+  .task .go{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--deep);font-weight:800}
+  .task .go svg{width:14px;height:14px;transition:.2s}
+  .task:hover .go svg{transform:translateX(4px)}
+
+  /* ---------- services ---------- */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{position:relative;background:var(--paper);border:2px solid var(--deep);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:.18s;box-shadow:0 10px 0 rgba(7,43,32,.9)}
+  .card:hover{transform:translateY(-5px)}
+  .card .top{height:8px}
+  .card.sv1 .top{background:var(--green)}
+  .card.sv2 .top{background:var(--coral)}
+  .card.sv3 .top{background:var(--gold)}
+  .card .inner{padding:28px 26px 30px;display:flex;flex-direction:column;flex:1}
+  .card .tag{display:inline-block;align-self:flex-start;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--deep);background:var(--butter);border-radius:999px;padding:5px 12px;margin-bottom:14px;font-weight:800}
+  .card.sv2 .tag{background:var(--peach)}
+  .card.sv3 .tag{background:var(--mint)}
+  .card h3{font-size:27px;color:var(--emerald);margin-bottom:10px}
+  .card p{color:var(--muted);font-size:15px;margin:0 0 16px}
+  .card ul{margin:0 0 20px;padding:0;list-style:none;font-size:14px;color:#33423b}
+  .card li{padding:6px 0 6px 26px;position:relative}
+  .card li::before{content:"";position:absolute;left:0;top:9px;width:14px;height:14px;border-radius:50%;background:var(--gold);display:grid;place-items:center}
+  .card.sv1 li::before{background:var(--mint);box-shadow:inset 0 0 0 5px var(--green)}
+  .card.sv2 li::before{background:var(--peach);box-shadow:inset 0 0 0 5px var(--coral)}
+  .card.sv3 li::before{background:var(--butter);box-shadow:inset 0 0 0 5px var(--gold)}
+  .price{font-family:var(--display);font-size:27px;color:var(--emerald);margin-bottom:16px;margin-top:auto;font-weight:700}
+  .price small{font-size:13px;color:var(--muted);font-family:var(--body);font-weight:600}
+  .ribbon{position:absolute;top:20px;right:-34px;transform:rotate(35deg);background:var(--deep);color:var(--gold-2);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:6px 40px;font-weight:800}
+
+  /* ---------- calculator ---------- */
+  .calc-section{position:relative;background:radial-gradient(800px 460px at 88% 0%, #1f8362 0%, transparent 58%), var(--emerald);color:#f2edde;overflow:hidden}
+  .calc-section::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(242,183,46,.15) 1.4px, transparent 1.6px);background-size:26px 26px;pointer-events:none}
+  .calc-section .h2{color:#fdf7e6}
+  .calc-section .h2 .hl::after{background:var(--gold)}
+  .calc-section .kicker{background:var(--coral);color:#fff}
+  .calc-section .sub{color:#c9c2ad}
+  .calc{display:grid;grid-template-columns:1.45fr 1fr;gap:24px;align-items:start;position:relative;z-index:1}
+  .panel{background:var(--paper);color:var(--ink);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+  .panel h3{font-size:23px;color:var(--emerald);margin-bottom:4px}
+  .panel .hint{font-size:13px;color:var(--muted);margin:0 0 18px}
+  .tablewrap{overflow-x:auto;margin:0 -4px;padding:0 4px}
+  table.calctable{width:100%;min-width:420px;border-collapse:collapse;font-size:14px}
+  table.calctable th{text-align:left;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:0 8px 8px 0;border-bottom:2px solid var(--line)}
+  table.calctable td{padding:8px 8px 8px 0;border-bottom:1px dashed var(--line);vertical-align:middle}
+  table.calctable input{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:10px;font:14px var(--body);background:#fff;color:var(--ink);transition:.15s}
+  table.calctable input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,183,46,.3)}
+  .col-name{width:38%}.col-price{width:23%}.col-g{width:21%}.col-x{width:34px}
+  .del{background:none;border:2px solid var(--line);color:#a0554a;width:32px;height:32px;border-radius:10px;cursor:pointer;font-size:16px;line-height:1}
+  .del:hover{background:#fbeee9;border-color:#e3b3ab}
+  .addrow{margin-top:14px;background:var(--butter);border:2px dashed #c08b12;color:var(--emerald);padding:10px 18px;border-radius:12px;cursor:pointer;font-size:14px;font-weight:800;font-family:var(--body)}
+  .addrow:hover{background:#ffe9a6}
+  .lab{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin:22px 0 6px;font-weight:800;letter-spacing:.03em}
+  .lab b{color:var(--emerald);font-size:20px;font-family:var(--display);font-weight:700}
+  input[type=range]{width:100%;accent-color:var(--coral);height:24px}
+  .scale{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:2px;font-weight:600}
+  .scale span{width:16%;text-align:center}
+  .scale span:first-child{text-align:left}.scale span:last-child{text-align:right}
+
+  .gaugewrap{display:flex;align-items:center;gap:18px;margin-bottom:6px}
+  .gauge{position:relative;width:124px;height:124px;flex:none}
+  .gauge svg{width:124px;height:124px;transform:rotate(-90deg)}
+  .gauge .bg{fill:none;stroke:#efe7d3;stroke-width:11}
+  .gauge .fg{fill:none;stroke:var(--ok);stroke-width:11;stroke-linecap:round;transition:stroke-dashoffset .35s ease, stroke .35s}
+  .gauge .val{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+  .gauge .val b{display:block;font-family:var(--display);font-size:24px;color:var(--emerald);font-weight:700;line-height:1}
+  .gauge .val span{font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+  .gaugetxt{font-size:13.5px;color:var(--muted);line-height:1.45}
+  .gaugetxt b{color:var(--emerald)}
+  .result .row{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px dashed var(--line)}
+  .result .row span{color:var(--muted);font-size:14px;font-weight:600}
+  .result .row b{font-family:var(--display);font-size:22px;font-weight:700;color:var(--emerald)}
+  .result .row b.big{font-size:32px;color:#b07a00}
+  .result .note{margin-top:12px;font-size:12.5px;color:var(--muted);line-height:1.45}
+  .calc-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+
+  /* ---------- steps ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative}
+  .step{position:relative;background:var(--paper);border:2px solid var(--deep);border-radius:22px;padding:34px 24px 26px;box-shadow:0 8px 0 rgba(7,43,32,.9)}
+  .step .sn{position:absolute;top:-22px;left:22px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:20px;font-weight:700;color:#fff;border:3px solid var(--deep)}
+  .step:nth-child(1) .sn{background:var(--coral)}
+  .step:nth-child(2) .sn{background:var(--green)}
+  .step:nth-child(3) .sn{background:#c8901a}
+  .step:nth-child(4) .sn{background:var(--emerald)}
+  .step h3{font-size:21px;color:var(--emerald);margin-bottom:6px}
+  .step p{margin:0;font-size:14.5px;color:var(--muted)}
+
+  /* ---------- case ---------- */
+  .case{display:grid;grid-template-columns:1fr;background:var(--paper);border:2px solid var(--deep);border-radius:26px;overflow:hidden;box-shadow:0 12px 0 rgba(7,43,32,.9)}
+  .case .pic{position:relative;min-height:360px}
+  .case .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .case .pic .badge{position:absolute;left:18px;bottom:18px;background:var(--gold);color:#2a1d02;border-radius:10px;padding:9px 14px;font-size:13px;font-weight:800;transform:rotate(-2deg);box-shadow:0 6px 0 rgba(0,0,0,.18)}
+  .case .body{padding:36px 34px 30px}
+  .case h3{font-size:28px;color:var(--emerald);margin-bottom:12px}
+  .case p{color:var(--muted);margin:0 0 12px;font-size:15px}
+  .case .nums{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+  .case .num{border-radius:14px;padding:15px 16px;border:2px solid var(--deep)}
+  .case .num:nth-child(1){background:var(--mint)}
+  .case .num:nth-child(2){background:var(--peach)}
+  .case .num:nth-child(3){background:var(--butter)}
+  .case .num:nth-child(4){background:var(--sky)}
+  .case .num b{display:block;font-family:var(--display);font-size:28px;color:var(--emerald);font-weight:700;line-height:1.15}
+  .case .num span{font-size:12.5px;color:#43524b;font-weight:600}
+
+  /* ---------- faq ---------- */
+  details{background:var(--paper);border:2px solid var(--deep);border-radius:16px;padding:18px 22px;margin-bottom:12px;transition:.15s;box-shadow:0 5px 0 rgba(7,43,32,.85)}
+  details[open]{background:#fffdf2}
+  summary{cursor:pointer;font-size:16.5px;color:var(--emerald);font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";background:var(--gold);color:#2a1d02;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-family:var(--body);font-size:18px;line-height:1;flex:none;font-weight:700}
+  details[open] summary::after{content:"–"}
+  details p{margin:12px 0 0;color:var(--muted);font-size:15px}
+
+  /* ---------- cta ---------- */
+  .cta{position:relative;background:linear-gradient(125deg,#ff9a52 0%, #ff7a45 45%, #f2b72e 100%);color:var(--ink);padding:86px 0;overflow:hidden}
+  .cta::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(7,43,32,.16) 1.6px, transparent 1.8px);background-size:24px 24px;pointer-events:none}
+  .cta .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
+  .cta .kicker{background:var(--deep);color:var(--gold-2)}
+  .cta .h2{color:var(--deep)}
+  .cta .h2 .hl::after{background:#fff}
+  .cta .sub{color:#3d3323;font-weight:600}
+  .form{background:var(--paper);color:var(--ink);border-radius:26px;padding:30px;border:2px solid var(--deep);box-shadow:0 14px 0 rgba(7,43,32,.85)}
+  .form h3{font-size:24px;color:var(--emerald);margin-bottom:4px}
+  .form .hint{font-size:13px;color:var(--muted);margin:0 0 18px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:12.5px;color:var(--muted);letter-spacing:.04em;margin-bottom:6px;font-weight:800}
+  .field input,.field select,.field textarea{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px;font:15px var(--body);background:#fff;color:var(--ink)}
+  .field textarea{min-height:74px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,183,46,.3)}
+  .form .btn{width:100%;margin-top:4px}
+  .form-msg{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--mint);border:2px solid #9fd3b6;font-size:13.5px;color:#1e4a33}
+  .form-msg.show{display:block}
+  .form-msg a{color:var(--emerald);font-weight:800}
+  .contact-lines{display:flex;gap:12px;flex-wrap:wrap}
+  .contact-note{margin:14px 0 0;font-size:13.5px;color:#3d3323;font-weight:700}
+
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--deep);color:#f3ecd9;padding:13px 22px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:99;border:2px solid var(--gold)}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  footer{background:var(--deep);color:#9caaa2;font-size:13px;padding:28px 0;border-top:3px solid var(--gold)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  footer a{color:var(--gold-2);text-decoration:none;border-bottom:1px dashed rgba(255,211,92,.55)}
+  footer a:hover{color:#fff;border-bottom-color:#fff}
+
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;gap:48px}
+    .hero h1{font-size:46px}
+    .blob{max-width:520px;margin:0 auto}
+    .rot{right:6px}
+    .statbar .inner{grid-template-columns:1fr 1fr}
+    .stat:nth-child(2){border-right:0}
+    .stat:nth-child(1),.stat:nth-child(2){border-bottom:2px dashed var(--line)}
+    .expgrid{grid-template-columns:1fr 1fr}
+    .tasks{grid-template-columns:1fr 1fr}
+    .cards{grid-template-columns:1fr 1fr}
+    .photoband{grid-template-columns:1fr}
+    .paygrid{grid-template-columns:1fr 1fr}
+    .ttk-grid{grid-template-columns:1fr}
+    .ttk-prices{grid-template-columns:1fr 1fr}
+    .calc{grid-template-columns:1fr}
+    .car-slide{grid-template-columns:1fr;gap:18px;padding:18px}
+    .car-pic{height:380px}
+    .car-txt h3{font-size:25px}
+    .car-arrow.prev{left:6px}
+    .car-arrow.next{right:6px}
+    .car-arrow{width:42px;height:42px;font-size:24px}
+    .steps{grid-template-columns:1fr 1fr}
+    .case{grid-template-columns:1fr}
+    .case .pic{min-height:260px}
+    .cta .wrap{grid-template-columns:1fr}
+    .nav{display:none}
+    .h2{font-size:36px}
+    .sticker.s1{left:6px}
+  }
+  @media (max-width:620px){
+    .tasks,.cards,.steps,.expgrid,.paygrid,.ttk-prices{grid-template-columns:1fr}
+    .guild{flex-direction:column;align-items:flex-start;padding:22px;gap:16px}
+    .guild .g-seal{display:none}
+    .guild .g-go{align-self:flex-start}
+    .guild-txt b{font-size:24px}
+    .guild-logo img{height:54px}
+    .guild-logo{padding:10px 14px}
+    .hero h1{font-size:36px}
+    section{padding:58px 0}
+    .explainer{padding:12px 0 8px}
+    .exp-inner{padding:0 12px}
+    .exp-slide{padding:8px 18px 8px 8px;gap:10px}
+    .exp-ico{width:38px;height:38px}
+    .exp-ico svg{width:18px;height:18px}
+    .exp-txt b{font-size:14px}
+    .exp-txt span{display:none}
+    .exp-step{display:none}
+    .statbar .inner{grid-template-columns:1fr}
+    .stat{border-right:0;border-bottom:2px dashed var(--line)}
+    .stat:last-child{border-bottom:0}
+    .blob{aspect-ratio:1/1}
+    .sticker{padding:10px 12px}
+    .sticker b{font-size:14px}
+    .rot{width:92px;height:92px;top:-16px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" fill="#f2b72e"/>
+        <circle cx="24" cy="24" r="18.5" fill="none" stroke="#0c4433" stroke-width="1.4" stroke-dasharray="3 3"/>
+        <text x="24" y="31" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="21" font-weight="700" fill="#0c4433">Ш</text>
+      </svg>
+      <span>ШЕФ&nbsp;·&nbsp;КОНСУЛЬТАНТ</span>
+    </a>
+    <nav class="nav">
+      <a href="#tasks">Задачи</a>
+      <a href="#experience">Опыт</a>
+      <a href="#gallery">Галерея</a>
+      <a href="#services">Услуги</a>
+      <a href="#calc">Калькулятор</a>
+      <a href="#how">Как работаю</a>
+      <a href="#works">Проекты</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <a class="btn gold sm" href="#contact">Оставить задачу</a>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker">Удалённый шеф-консультант</div>
+        <h1>Меню, ТТК и фудкост,<br>которые <span class="u">работают<svg viewBox="0 0 200 14" preserveAspectRatio="none"><path d="M3 9 C40 2, 70 12, 105 7 S170 3, 197 8" fill="none" stroke="#ff6b3d" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
+        <p class="lead">Помогаю общепиту удалённо: обновляю меню, считаю себестоимость и фудкост, оформляю технологические карты. Без остановки смены и лишних созвонов — результат в документах.</p>
+        <div class="btns">
+          <a class="btn coral" href="#tasks">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            Выбрать задачу
+          </a>
+          <a class="btn ghost" href="#calc">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8M8 11h2M12 11h2M16 11h.01M8 15h2M12 15h2M16 15h.01M8 18h6"/></svg>
+            Посчитать фудкост
+          </a>
+        </div>
+        <div class="chips">
+          <span class="chip"><b>3 дня</b> — пакет ТТК</span>
+          <span class="chip"><b>25–35 %</b> — целевой фудкост</span>
+          <span class="chip"><b>100 %</b> — удалённо</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="blob"><img src="concepts/hero-3.jpg" alt="Ресторанная подача блюда на изумрудной тарелке"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPLAINER (анимированная лента) ================= -->
+<div class="explainer" id="explainer" aria-label="Как работает сервис">
+  <div class="exp-inner">
+    <div class="exp-viewport">
+      <div class="exp-track" id="expTrack">
+        <div class="exp-slide">
+          <div class="exp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h8M8 17h5"/></svg></div>
+          <div class="exp-txt"><b>1. Присылаете меню или состав блюда</b><span>в любом виде: Excel, Word, фото или просто список позиций</span></div>
+          <div class="exp-step">шаг 1 / 4</div>
+        </div>
+        <div class="exp-slide">
+          <div class="exp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.3"/><circle cx="17.5" cy="17.5" r="2.3"/></svg></div>
+          <div class="exp-txt"><b>2. Считаю себестоимость и фудкост</b><span>закладки, цены поставщиков, цена порции и маржа по каждой позиции</span></div>
+          <div class="exp-step">шаг 2 / 4</div>
+        </div>
+        <div class="exp-slide">
+          <div class="exp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+          <div class="exp-txt"><b>3. Оформляю ТТК и технологические карты</b><span>закладки, выходы, технология, КБЖУ — по которым повар готовит</span></div>
+          <div class="exp-step">шаг 3 / 4</div>
+        </div>
+        <div class="exp-slide">
+          <div class="exp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg></div>
+          <div class="exp-txt"><b>4. Проверяю меню и показываю, где теряется маржа</b><span>аудит 5–7 позиций · рекомендации по ценам · готовые файлы</span></div>
+          <div class="exp-step">шаг 4 / 4</div>
+        </div>
+      </div>
+    </div>
+    <div class="exp-dots" id="expDots">
+      <button type="button" class="exp-dot on" aria-label="Шаг 1"></button>
+      <button type="button" class="exp-dot" aria-label="Шаг 2"></button>
+      <button type="button" class="exp-dot" aria-label="Шаг 3"></button>
+      <button type="button" class="exp-dot" aria-label="Шаг 4"></button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= STATS ================= -->
+<div class="statbar">
+  <div class="wrap">
+    <div class="inner">
+      <div class="stat">
+        <b>3 дня</b>
+        <h4>срок на пакет ТТК</h4>
+        <span>10 технологических карт: закладки, выход, технология</span>
+      </div>
+      <div class="stat">
+        <b>25–35 %</b>
+        <h4>нормальный фудкост</h4>
+        <span>доля продуктов в цене блюда — считаю по вашим ценам</span>
+      </div>
+      <div class="stat">
+        <b>30+</b>
+        <h4>блюд в сезонной линейке</h4>
+        <span>от салатов и горячего до сетов и напитков</span>
+      </div>
+      <div class="stat">
+        <b>0 ₽</b>
+        <h4>первая консультация</h4>
+        <span>разберу вашу задачу и скажу, с чего начать</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= EXPERIENCE ================= -->
+<section id="experience">
+  <div class="wrap">
+    <div class="kicker">Опыт</div>
+    <h2 class="h2">Одни из последних проектов, где я работал <span class="hl">шеф-поваром</span></h2>
+    <p class="sub">Рестораны и отели, где вёл кухню как шеф-повар: меню, технология, команда и экономика — от городских ресторанов до загородных парк-отелей.</p>
+
+    <div class="expgrid">
+      <div class="exp">
+        <div class="logo"><img src="logo-bobry2.png" alt="Бобры и Белки"></div>
+        <div><b>«Бобры и Белки»</b><br><span>Ресторан</span></div>
+      </div>
+      <div class="exp">
+        <div class="logo"><img src="logo-sofrino.png" alt="Sofrino Park"></div>
+        <div><b>Парк-отель «Софрино»</b><br><span>Отель · ресторан</span></div>
+      </div>
+      <div class="exp">
+        <div class="logo"><img src="logo-nikolo.png" alt="Николо Поле"></div>
+        <div><b>Парк-отель «Николополе»</b><br><span>Отель · ресторан</span></div>
+      </div>
+      <div class="exp">
+        <div class="logo"><img src="logo-lecco.png" alt="Lecco Art Hotel"></div>
+        <div><b>Гостиница «Лекко Маджоре»</b><br><span>Отель</span></div>
+      </div>
+    </div>
+
+    <a class="guild" href="https://chefsteamrussia.ru/" target="_blank" rel="noopener" title="Сайт Chefs Team Russia">
+      <div class="guild-logo"><img src="guild-logo.png" alt="Chefs Team Russia — гильдия шеф-поваров России"></div>
+      <div class="guild-txt">
+        <span class="g-k">Официальное членство</span>
+        <b>Член гильдии шеф-поваров <em>России</em></b>
+        <span class="g-sub">CHEFS TEAM RUSSIA · всероссийское сообщество шеф-поваров</span>
+      </div>
+      <div class="g-seal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.4 7.2 17l.9-5.4L4.2 7.7l5.4-.8z"/></svg>
+        <span>член<br>ассоциации</span>
+      </div>
+      <span class="g-go">Открыть сайт
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </span>
+    </a>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section id="gallery" style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker">Фотогалерея</div>
+    <h2 class="h2">Банкеты и <span class="hl">территория</span></h2>
+    <p class="sub">Проекты, где я работал шеф-поваром: банкетные залы, площадки и территория заведений. Нажмите на фото — откроется крупнее.</p>
+
+    <div class="gal-tabs" id="galTabs">
+      <button type="button" class="gal-tab on" data-g="sof">Софрино</button>
+      <button type="button" class="gal-tab" data-g="nik">Николополе</button>
+      <button type="button" class="gal-tab" data-g="bob">Бобры и Белки</button>
+      <button type="button" class="gal-tab" data-g="lec">Лекко Маджоре</button>
+    </div>
+
+    <div class="gal-panel on" data-p="sof">
+      <div class="gal-grid">
+        <figure class="gphoto big"><img src="gal/sof-1.jpg" alt="Банкетный зал парк-отеля Софрино" loading="lazy"><figcaption>Банкетный зал</figcaption></figure>
+        <figure class="gphoto"><img src="gal/sof-2.jpg" alt="Озеро на территории парк-отеля Софрино" loading="lazy"><figcaption>Территория · озеро</figcaption></figure>
+        <figure class="gphoto"><img src="gal/sof-3.jpg" alt="Пляж на территории парк-отеля Софрино" loading="lazy"><figcaption>Пляж</figcaption></figure>
+      </div>
+      <div class="gal-desc">
+        <h3>Парк-отель «Софрино»</h3>
+        <p>Загородный комплекс с банкетными залами, рестораном и большой территорией у озера. Вёл кухню как шеф-повар: банкетное меню, повседневное меню ресторана, организация заготовок и работа команды.</p>
+        <div class="gal-facts"><span>Банкетные залы</span><span>Территория у озера</span><span>Загородные мероприятия</span></div>
+      </div>
+    </div>
+
+    <div class="gal-panel" data-p="nik">
+      <div class="gal-grid">
+        <figure class="gphoto big"><img src="gal/nik-1.jpg" alt="Банкетный зал Николо Поле" loading="lazy"><figcaption>Банкетный зал</figcaption></figure>
+        <figure class="gphoto"><img src="gal/nik-2.jpg" alt="Банкетный павильон Николо Поле" loading="lazy"><figcaption>Банкетный павильон</figcaption></figure>
+        <figure class="gphoto"><img src="gal/nik-3.jpg" alt="Территория и пляж Николо Поле" loading="lazy"><figcaption>Территория · пляж</figcaption></figure>
+      </div>
+      <div class="gal-desc">
+        <h3>Парк-отель «Николополе»</h3>
+        <p>Парк-отель с банкетными залами и павильонами, свадьбами и корпоративами на природе. Шеф-повар: банкетные и свадебные меню, сезонные предложения, работа с большими посадками.</p>
+        <div class="gal-facts"><span>Свадьбы и банкеты</span><span>Павильоны</span><span>Территория у воды</span></div>
+      </div>
+    </div>
+
+    <div class="gal-panel" data-p="bob">
+      <div class="gal-grid two">
+        <figure class="gphoto"><img src="gal/bob-1.jpg" alt="Интерьер ресторана Бобры и Белки" loading="lazy"><figcaption>Интерьер ресторана</figcaption></figure>
+        <figure class="gphoto"><img src="gal/bob-2.jpg" alt="Банкетный зал ресторана Бобры и Белки" loading="lazy"><figcaption>Банкетный зал</figcaption></figure>
+      </div>
+      <div class="gal-desc">
+        <h3>Ресторан «Бобры и Белки»</h3>
+        <p>Ресторан русской и европейской кухни на территории парк-отеля «Софрино», банкетный зал на 200 гостей. Вёл кухню как шеф-повар: основное меню, банкеты, контроль себестоимости и заготовок.</p>
+        <div class="gal-facts"><span>Русская и европейская кухня</span><span>Банкеты до 200 гостей</span></div>
+      </div>
+    </div><div class="gal-panel" data-p="lec">
+      <div class="gal-grid">
+        <figure class="gphoto big"><img src="gal/lec-1.jpg" alt="Ресторан Маджоре в гостинице Лекко" loading="lazy"><figcaption>Ресторан «Маджоре»</figcaption></figure>
+        <figure class="gphoto"><img src="gal/lec-2.jpg" alt="Интерьер гостиницы Лекко" loading="lazy"><figcaption>Интерьер</figcaption></figure>
+        <figure class="gphoto"><img src="gal/lec-3.jpg" alt="Номер гостиницы Лекко" loading="lazy"><figcaption>Гостиница</figcaption></figure>
+      </div>
+      <div class="gal-desc">
+        <h3>Гостиница «Лекко Маджоре»</h3>
+        <p>Гостиница «Лекко» и итальянский ресторан «Маджоре» в Мытищах. Завтраки, банкеты, обслуживание гостей отеля и конференц-зала.</p>
+        <div class="gal-facts"><span>Итальянская кухня</span><span>Завтраки</span><span>Банкеты и конференц-зал</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TASKS ================= -->
+<section id="tasks">
+  <div class="wrap">
+    <div class="kicker">С чего начать</div>
+    <h2 class="h2">Выберите <span class="hl">задачу</span> — покажу решение</h2>
+    <p class="sub">Каждая задача — отдельная услуга с понятным результатом и сроком. Нажмите на карточку, чтобы посчитать или оставить заявку.</p>
+
+    <div class="tasks">
+      <a class="task t1" href="#calc">
+        <span class="n">01</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></div>
+        <h3>Посчитать себестоимость и фудкост</h3>
+        <p>Введите цены и закладки — увидите себестоимость порции и цену при нужном фудкосте. Или отдайте меню на полный расчёт.</p>
+        <div class="foot"><span class="price">0 ₽</span><span class="go">Калькулятор <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </a>
+
+      <a class="task t2" href="#services">
+        <span class="n">02</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h8M8 17h5"/></svg></div>
+        <h3>Оформить ТТК на блюда</h3>
+        <p>Технологические и калькуляционные карты: закладки, выходы, технология, КБЖУ. По вашей рецептуре или с проработкой.</p>
+        <div class="foot"><span class="price">от 500 ₽</span><span class="go">Подробнее <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </a>
+
+      <a class="task t3" href="#services">
+        <span class="n">03</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+        <h3>Обновить или собрать меню</h3>
+        <p>Сезонный и банкетный блок, новогодние предложения, сеты и кулинария — с себестоимостью и ценами.</p>
+        <div class="foot"><span class="price">от 15 000 ₽</span><span class="go">Подробнее <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </a>
+
+      <a class="task t4" href="#contact">
+        <span class="n">04</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg></div>
+        <h3>Провести аудит кухни и меню</h3>
+        <p>Смотрю 5–7 позиций: где теряете маржу, что продавать выгоднее, как поднять цену без оттока гостей.</p>
+        <div class="foot"><span class="price">4 500 ₽</span><span class="go">Заказать <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section id="services" style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker">Услуги</div>
+    <h2 class="h2">Забрать на себя <span class="hl">рутину</span> кухни</h2>
+    <p class="sub">Каждая услуга — с конкретным результатом: файлы, по которым повар готовит, а калькулятор считает.</p>
+
+    <div class="cards">
+      <div class="card sv1">
+        <div class="top"></div>
+        <div class="inner">
+          <span class="tag">Документы</span>
+          <h3>Технологические карты</h3>
+          <p>ТТК и калькуляционные карты на новые и текущие блюда: закладки, выходы, полуфабрикаты, технология, КБЖУ.</p>
+          <ul>
+            <li>ТТК по вашей рецептуре</li>
+            <li>Карты полуфабрикатов</li>
+            <li>Расчёт КБЖУ</li>
+            <li>Сверка с прайсом поставщиков</li>
+          </ul>
+          <div class="price">от 500 ₽ <small>/ позиция</small></div>
+          <a class="btn dark" href="#contact">Заказать</a>
+        </div>
+      </div>
+
+      <div class="card sv2">
+        <div class="top"></div>
+        <div class="ribbon">хит</div>
+        <div class="inner">
+          <span class="tag">Цифры</span>
+          <h3>Аудит меню по фудкосту</h3>
+          <p>Разбор 5–7 позиций: где теряете маржу, какие блюда продавать выгоднее, как поднять цены без оттока гостей.</p>
+          <ul>
+            <li>Себестоимость и % фудкоста</li>
+            <li>Карта маржинальности</li>
+            <li>Рекомендации по ценам</li>
+            <li>Короткий отчёт</li>
+          </ul>
+          <div class="price">4 500 ₽ <small>/ 5–7 позиций</small></div>
+          <a class="btn dark" href="#contact">Заказать</a>
+        </div>
+      </div>
+
+      <div class="card sv3">
+        <div class="top"></div>
+        <div class="inner">
+          <span class="tag">Комплекс</span>
+          <h3>Меню под ключ</h3>
+          <p>Концепция, состав, рецептуры, ТТК и расчёт экономики — от сезонного блока до полного меню кулинарии.</p>
+          <ul>
+            <li>Сезонные и банкетные блоки</li>
+            <li>Новогодние предложения</li>
+            <li>Себестоимость и цены</li>
+            <li>Инструктаж персонала по картам</li>
+          </ul>
+          <div class="price">от 15 000 ₽ <small>/ блок меню</small></div>
+          <a class="btn dark" href="#contact">Заказать</a>
+        </div>
+      </div>
+    </div>
+    <div class="photoband">
+      <div class="pb-img"><img src="concepts/hero-2.jpg" alt="Документы и расчёты: меню, таблицы, калькулятор" loading="lazy"></div>
+      <div class="pb-txt">
+        <span class="pb-tag">На выходе</span>
+        <h3>Готовые документы, а не советы</h3>
+        <p>ТТК и калькуляционные карты — в DOCX и PDF, Excel с себестоимостью и ценами, макеты меню. Всё в понятной структуре, которую можно отдать повару и бухгалтеру.</p>
+      </div>
+    </div>  </div>
+</section>
+
+<!-- ================= CALCULATOR ================= -->
+<section class="calc-section" id="calc">
+  <div class="wrap">
+    <div class="kicker">Инструмент</div>
+    <h2 class="h2">Калькулятор <span class="hl">фудкоста</span></h2>
+    <p class="sub">Введите закупочные цены и вес продуктов — увидите себестоимость порции, цену при нужном фудкосте и маржу. Ничего не отправляется: считает прямо в браузере.</p>
+
+    <div class="calc">
+      <div class="panel">
+        <h3>Состав блюда</h3>
+        <p class="hint">Цена — за килограмм, вес — в граммах (нетто).</p>
+        <div class="tablewrap">
+          <table class="calctable">
+            <thead>
+              <tr><th class="col-name">Продукт</th><th class="col-price">Цена, ₽/кг</th><th class="col-g">Вес, г</th><th class="col-x"></th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <button class="addrow" type="button" onclick="addRow()">+ добавить продукт</button>
+
+        <div class="lab"><span>Целевой фудкост</span><b id="fcv">30 %</b></div>
+        <input id="fc" type="range" min="15" max="45" step="1" value="30" oninput="calc()">
+        <div class="scale"><span>15 %</span><span>20 %</span><span>25 %</span><span>30 %</span><span>35 %</span><span>40 %</span></div>
+      </div>
+
+      <div class="panel result">
+        <h3>Результат</h3>
+        <p class="hint">На одну порцию</p>
+        <div class="gaugewrap">
+          <div class="gauge">
+            <svg viewBox="0 0 120 120">
+              <circle class="bg" cx="60" cy="60" r="50"></circle>
+              <circle class="fg" id="gfg" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+            </svg>
+            <div class="val"><div><b id="gval">—</b><span>фудкост</span></div></div>
+          </div>
+          <div class="gaugetxt" id="gtext">Введите продукты слева —<br>шкала покажет зону фудкоста.</div>
+        </div>
+        <div class="row"><span>Себестоимость</span><b id="cost">—</b></div>
+        <div class="row"><span>Цена порции (округл. до 10 ₽)</span><b id="price" class="big">—</b></div>
+        <div class="row"><span>Маржа с порции</span><b id="margin">—</b></div>
+        <div class="calc-actions">
+          <button class="btn outline sm" type="button" onclick="copyResult()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Скопировать расчёт
+          </button>
+          <a class="btn coral sm" href="#contact">Отправить на проверку</a>
+        </div>
+        <p class="note">Формула: цена = себестоимость ÷ фудкост. Зелёная зона — до 30 %, жёлтая — 30–35 %, оранжевая — 35–40 %, красная — выше 40 % (повод пересмотреть закладку или цену).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW ================= -->
+<section id="how">
+  <div class="wrap">
+    <div class="kicker">Как работаем</div>
+    <h2 class="h2">Четыре шага до <span class="hl">готовых документов</span></h2>
+    <div class="steps">
+      <div class="step"><span class="sn">1</span><h3>Бриф</h3><p>Присылаете меню, прайсы поставщиков и пожелания. 15 минут в переписке.</p></div>
+      <div class="step"><span class="sn">2</span><h3>Расчёт</h3><p>Считаю себестоимость, фудкост и маржу, проверяю технологичность.</p></div>
+      <div class="step"><span class="sn">3</span><h3>Документы</h3><p>Отдаю ТТК, калькуляционные карты и Excel с ценами — в вашем формате.</p></div>
+      <div class="step"><span class="sn">4</span><h3>Правки</h3><p>2 круга правок включены. Остаюсь на связи на время внедрения.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORKS CAROUSEL ================= -->
+<section id="works" style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker">Примеры работ</div>
+    <h2 class="h2">Последние <span class="hl">проекты</span></h2>
+    <p class="sub">Меню, детские и банкетные сеты, которые я собрал: состав, цены, оформление и расчёт себестоимости.</p>
+
+    <div class="photoband">
+      <div class="pb-img"><img src="concepts/hero-1.jpg" alt="Свежие ингредиенты на изумрудном камне" loading="lazy"></div>
+      <div class="pb-txt">
+        <span class="pb-tag">Как я работаю</span>
+        <h3>Каждый проект начинается с продукта</h3>
+        <p>Состав и закладки, выход и себестоимость, цена при нужном фудкосте — а затем уже оформление и макеты.</p>
+      </div>
+    </div>
+    <div class="carousel" id="worksCar">
+      <div class="car-view">
+        <div class="car-track" id="carTrack">
+          <div class="car-slide">
+            <div class="car-pic"><img src="gal/works-1.jpg" alt="Детский сет «Сытный гастро-тур» — Капитан Колбаскин" loading="lazy"></div>
+            <div class="car-txt">
+              <span class="car-tag">Детский сет</span>
+              <h3>«Капитан Колбаскин» — сет «Сытный гастро-тур»</h3>
+              <p>Детский сет на 1 800 ₽: холодные закуски, салаты, горячее, супы, напитки и десерты. Собрал состав, посчитал себестоимость и оформил меню в мультяшной стилистике.</p>
+              <div class="car-chips"><span>1 800 ₽</span><span>Меню + макет</span><span>Расчёт себестоимости</span></div>
+              <a class="btn coral sm" href="#contact">Хочу так же</a>
+            </div>
+          </div>
+
+          <div class="car-slide">
+            <div class="car-pic"><img src="gal/works-2.jpg" alt="Банкетное меню «Сет + Mix» 5 800 ₽" loading="lazy"></div>
+            <div class="car-txt">
+              <span class="car-tag">Банкетное меню</span>
+              <h3>«Пакет микс» — «Сет + Mix» за 5 800 ₽</h3>
+              <p>Банкетный сет в тёмной строгой подаче: закуски, салаты, горячее и десерты. Меню, состав, цены и оформление под печать.</p>
+              <div class="car-chips"><span>5 800 ₽</span><span>Банкетный сет</span><span>Меню под печать</span></div>
+              <a class="btn coral sm" href="#contact">Хочу так же</a>
+            </div>
+          </div>
+
+          <div class="car-slide">
+            <div class="car-pic"><img src="gal/works-3.jpg" alt="Детский сет «Непоседа» за 1 600 ₽" loading="lazy"></div>
+            <div class="car-txt">
+              <span class="car-tag">Детский сет</span>
+              <h3>Детский сет «Непоседа» — 1 600 ₽</h3>
+              <p>Детский сет в пиратской стилистике: холодные закуски, салаты, горячее, супы, напитки и десерты. Состав, цены, макет и себестоимость.</p>
+              <div class="car-chips"><span>1 600 ₽</span><span>Пиратская тема</span><span>Меню + макет</span></div>
+              <a class="btn coral sm" href="#contact">Хочу так же</a>
+            </div>
+          </div>
+
+          <div class="car-slide">
+            <div class="car-pic"><img src="gal/works-4.jpg" alt="Новогоднее предложение «Белоснежка»" loading="lazy"></div>
+            <div class="car-txt">
+              <span class="car-tag">Новогоднее меню</span>
+              <h3>Новогоднее предложение «Белоснежка»</h3>
+              <p>30+ позиций: салаты, горячее, киши, выпечка и безалкогольный глинтвейн. Себестоимость и цены по каждой позиции, 3 сета — 10 000 / 19 500 / 32 000 ₽.</p>
+              <div class="car-chips"><span>30+ позиций</span><span>Фудкост 25–26 %</span><span>Сеты</span></div>
+              <a class="btn coral sm" href="#contact">Хочу так же</a>
+            </div>
+          </div>
+
+          <div class="car-slide">
+            <div class="car-pic"><img src="gal/works-5.jpg" alt="Новогоднее меню «Белоснежка»" loading="lazy"></div>
+            <div class="car-txt">
+              <span class="car-tag">Меню</span>
+              <h3>Новогоднее меню «Белоснежка»</h3>
+              <p>Крупное меню с ценами, выносками и описанием гарниров — макет в фирменном стиле, готовый к печати.</p>
+              <div class="car-chips"><span>Макет под печать</span><span>Цены и состав</span></div>
+              <a class="btn coral sm" href="#contact">Хочу так же</a>
+            </div>
+          </div>
+
+          <div class="car-slide">
+            <div class="car-pic"><img src="gal/works-6.jpg" alt="Новогодние сеты «Белоснежка»" loading="lazy"></div>
+            <div class="car-txt">
+              <span class="car-tag">Сеты</span>
+              <h3>Новогодние сеты «Белоснежка»</h3>
+              <p>Три сборных сета под разное число гостей: состав, граммовки, цены и фудкост 25–26 %. Плюс макеты карточек сетов.</p>
+              <div class="car-chips"><span>3 сета</span><span>10 000 / 19 500 / 32 000 ₽</span><span>Фудкост 25–26 %</span></div>
+              <a class="btn coral sm" href="#contact">Хочу так же</a>
+            </div>
+          </div>
+
+          <div class="car-slide">
+            <div class="car-pic"><img src="gal/works-8.jpg" alt="Банкетные сеты 2026 от 5 000 ₽" loading="lazy"></div>
+            <div class="car-txt">
+              <span class="car-tag">Банкеты</span>
+              <h3>Банкетные сеты 2026 — от 5 000 ₽</h3>
+              <p>Готовые банкетные сеты с составом и ценами — можно сразу ставить в меню и считать экономику.</p>
+              <div class="car-chips"><span>Банкетные сеты</span><span>от 5 000 ₽</span></div>
+              <a class="btn coral sm" href="#contact">Хочу так же</a>
+            </div>
+          </div>
+
+          <div class="car-slide">
+            <div class="car-pic"><img src="gal/works-9.jpg" alt="Меню кофе-брейков 2024" loading="lazy"></div>
+            <div class="car-txt">
+              <span class="car-tag">Кейтеринг</span>
+              <h3>Меню кофе-брейков</h3>
+              <p>Кофе-брейки и лёгкие перерывы для мероприятий: пакеты, состав и подача.</p>
+              <div class="car-chips"><span>Кофе-брейки</span><span>Кейтеринг</span></div>
+              <a class="btn coral sm" href="#contact">Хочу так же</a>
+            </div>
+          </div>
+
+          <div class="car-slide">
+            <div class="car-pic"><img src="gal/works-10.jpg" alt="ТТК на 12 позиций «Белоснежка»" loading="lazy"></div>
+            <div class="car-txt">
+              <span class="car-tag">ТТК</span>
+              <h3>Технологические карты — 12 позиций</h3>
+              <p>ТТК «Белоснежка»: закладки, выходы, технология приготовления и КБЖУ — вот такой документ получает заказчик.</p>
+              <div class="car-chips"><span>ТТК</span><span>12 позиций</span><span>Закладки и КБЖУ</span></div>
+              <a class="btn coral sm" href="#contact">Хочу так же</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="car-arrow prev" id="carPrev" aria-label="Предыдущий проект">‹</button>
+      <button type="button" class="car-arrow next" id="carNext" aria-label="Следующий проект">›</button>
+      <div class="car-dots" id="carDots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TTK ================= -->
+<section id="ttk" style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker">ТТК · примеры</div>
+    <h2 class="h2">Что вы получаете: <span class="hl">технологические карты</span></h2>
+    <p class="sub">Вот такой документ получает заказчик: закладки, выход, технология, КБЖУ и себестоимость. Ниже — пример и цены.</p>
+
+    <div class="ttk-grid">
+      <div class="ttk-list">
+        <h3>В каждой ТТК:</h3>
+        <ul>
+          <li>наименование блюда, номер и выход (г)</li>
+          <li>закладка продуктов: брутто и нетто на 1 порцию и на 10 кг</li>
+          <li>технология приготовления по шагам</li>
+          <li>требования к оформлению и подаче</li>
+          <li>КБЖУ на 100 г и на порцию</li>
+          <li>себестоимость порции и % фудкоста</li>
+        </ul>
+        <p class="ttk-note">Файлы: DOCX/PDF + Excel-калькуляция. Срок — 1–3 рабочих дня на позицию.</p>
+      </div>
+      <div class="ttk-car" id="ttkCar">
+        <div class="ttk-car-view">
+          <div class="ttk-car-track" id="ttkTrack">
+            <figure class="gphoto ttk-pic"><img src="gal/ttk-1.jpg" alt="Перечень технологических карт" loading="lazy"><figcaption>Перечень ТТК «Белоснежка» — 12 позиций</figcaption></figure>
+            <figure class="gphoto ttk-pic"><img src="gal/ttk-2.jpg" alt="ТТК №1 — требования к сырью и рецептура" loading="lazy"><figcaption>ТТК №1 · сырьё и рецептура</figcaption></figure>
+            <figure class="gphoto ttk-pic"><img src="gal/ttk-3.jpg" alt="ТТК №1 — технология и требования к качеству" loading="lazy"><figcaption>ТТК №1 · технология и качество</figcaption></figure>
+            <figure class="gphoto ttk-pic"><img src="gal/ttk-4.jpg" alt="ТТК №2" loading="lazy"><figcaption>ТТК №2 · пример карты</figcaption></figure>
+          </div>
+        </div>
+        <button type="button" class="ttk-arrow prev" id="ttkPrev" aria-label="Предыдущий пример">‹</button>
+        <button type="button" class="ttk-arrow next" id="ttkNext" aria-label="Следующий пример">›</button>
+        <div class="ttk-dots" id="ttkDots"></div>
+      </div>
+    </div>
+
+    <div class="ttk-prices">
+      <div class="ttk-price"><b>ТТК на 1 блюдо</b><span>закладки, технология, КБЖУ, себестоимость</span><strong>от 500 ₽</strong></div>
+      <div class="ttk-price"><b>Пакет 10 ТТК</b><span>10 блюд, выгрузка в DOCX/PDF + Excel</span><strong>5 000 ₽</strong></div>
+      <div class="ttk-price"><b>ТТК + себестоимость</b><span>карта + калькуляция и цена под фудкост 25–35 %</span><strong>от 700 ₽</strong></div>
+      <div class="ttk-price"><b>Меню + ТТК под ключ</b><span>состав, рецептуры, карты, цены</span><strong>от 15 000 ₽</strong></div>
+    </div>
+    <div class="photoband">
+      <div class="pb-img"><img src="concepts/hero-4.jpg" alt="Инструменты шефа: нож, венчик, кастрюля, специи" loading="lazy"></div>
+      <div class="pb-txt">
+        <span class="pb-tag">Под вашу кухню</span>
+        <h3>Технология под оборудование и заготовки</h3>
+        <p>Пишу карты так, как это реально готовится у вас: плита, пароконвектомат, котёл, посуда и объёмы посадок.</p>
+      </div>
+    </div>  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker">Вопросы</div>
+    <h2 class="h2">Частые <span class="hl">вопросы</span></h2>
+    <details>
+      <summary>Как вы работаете удалённо, если нужно пробовать блюда?</summary>
+      <p>Основу даёт расчёт и документы: закладки, выходы, себестоимость. Для проработки блюд подключаю вашу команду — повар готовит по карте и присылает фото/видео, я корректирую технологию и документы.</p>
+    </details>
+    <details>
+      <summary>Сколько занимает разработка меню?</summary>
+      <p>Пакет ТТК на 10 блюд — 3–5 рабочих дней. Сезонный блок меню — до недели. Полное меню с экономикой — 2–3 недели в зависимости от объёма.</p>
+    </details>
+    <details>
+      <summary>Вы работаете с iiko?</summary>
+      <p>Да, разбираюсь в номенклатуре и отчётах: помогаю навести порядок в карточках, себестоимости и списаниях. Могу оформить документы так, чтобы их было удобно завести в систему.</p>
+    </details>
+    <details>
+      <summary>Нужны ли мои прайсы поставщиков?</summary>
+      <p>Желательно — тогда себестоимость будет точной. Если прайсов нет, считаю по средним ценам рынка и помечаю, что нужно пересчитать по факту.</p>
+    </details>
+    <details>
+      <summary>Как оплатить и какие документы я получу?</summary>
+      <p>Оплата картой или через СБП (ссылку пришлю в переписке). Работаю как самозанятый: после оплаты формирую чек в «Мой налог» и отправляю его вам, а также договор-оферту и акт. Чек можно принять к расходам.</p>
+    </details>
+    <details>
+      <summary>Вы работаете по моим рецептурам или придумываете блюда сами?</summary>
+      <p>Как удобнее вам. Могу оформить карты по вашим рецептурам и закладкам — или разработать блюда с нуля под концепцию, кухню и ценовой сегмент.</p>
+    </details>
+    <details>
+      <summary>Что, если нужны правки или что-то не подошло?</summary>
+      <p>В стоимость входит 2 круга правок в рамках согласованного задания. Если повар готовит по карте и что-то идёт не так — корректирую технологию и документы, пока не добьёмся стабильного результата.</p>
+    </details>
+    <details>
+      <summary>Вы работаете с другими городами?</summary>
+      <p>Да, все услуги — удалённо, по всей России. Обмен файлами и переписка в MAX или по телефону; для проработки блюд подключаю вашу кухню по фото и видео.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ================= PAY ================= -->
+<section id="pay" style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker">Оплата</div>
+    <h2 class="h2">Оплатить <span class="hl">онлайн</span></h2>
+    <p class="sub">Оплата картой или через СБП. Чек самозанятого приходит из «Мой налог» — его можно принять к расходам.</p>
+
+    <div class="paygrid">
+      <div class="paycard">
+        <b>Аудит меню</b>
+        <span>5–7 позиций: себестоимость, фудкост, рекомендации по ценам</span>
+        <strong>4 500 ₽</strong>
+        <a class="btn gold" href="https://yookassa.ru/PAY_LINK_AUDIT" target="_blank" rel="noopener">Оплатить</a>
+      </div>
+      <div class="paycard">
+        <b>Пакет ТТК</b>
+        <span>10 технологических карт: закладки, выход, технология, КБЖУ</span>
+        <strong>5 000 ₽</strong>
+        <a class="btn gold" href="https://yookassa.ru/PAY_LINK_TTK10" target="_blank" rel="noopener">Оплатить</a>
+      </div>
+      <div class="paycard">
+        <b>Меню под ключ</b>
+        <span>состав, рецептуры, себестоимость и цены под ваше заведение</span>
+        <strong>от 15 000 ₽</strong>
+        <a class="btn outline" href="#contact">Запросить счёт</a>
+      </div>
+    </div>
+    <p class="paynote">Приём платежей — ЮKassa: карты «Мир» и банковские карты, СБП. После оплаты формирую чек в «Мой налог» и отправляю его вам.</p>
+  </div>
+</section>
+
+<!-- ================= CTA + FORM ================= -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Связаться</div>
+      <h2 class="h2">Расскажите задачу — предложу <span class="hl">решение и срок</span></h2>
+      <p class="sub">Пришлите меню или список блюд в любом виде: Word, Excel, фото. Отвечу с оценкой в течение дня.</p>
+      <div class="contact-lines">
+        <a class="btn dark" href="https://max.ru/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H7l-4 3V11.5A8.5 8.5 0 0 1 11.5 3h1A8.5 8.5 0 0 1 21 11.5z"/></svg>
+          Написать в MAX
+        </a>
+        <a class="btn outline" href="tel:+79775915556">+7 977 591-55-56</a>
+      </div>
+      <p class="contact-note">MAX — по номеру +7 977 591-55-56. Звонок или сообщение — отвечу с оценкой задачи в течение дня.</p>
+    </div>
+
+    <form class="form" id="leadForm" novalidate>
+      <h3>Оставить задачу</h3>
+      <p class="hint">Заполните — заявка сформируется в текст, который можно отправить в мессенджер или на почту.</p>
+      <div class="field"><label for="fname">Имя</label><input id="fname" name="name" type="text" placeholder="Как к вам обращаться" required></div>
+      <div class="field"><label for="fcontact">Телефон или аккаунт MAX</label><input id="fcontact" name="contact" type="text" placeholder="+7 ... или номер в MAX" required></div>
+      <div class="field">
+        <label for="ftask">Задача</label>
+        <select id="ftask" name="task">
+          <option>Посчитать фудкост и себестоимость</option>
+          <option>Оформить ТТК на блюда</option>
+          <option>Обновить или собрать меню</option>
+          <option>Провести аудит кухни и меню</option>
+          <option>Другое</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fmess">Где удобнее ответить</label>
+        <select id="fmess" name="messenger">
+          <option>MAX</option>
+          <option>Звонок</option>
+        </select>
+      </div>
+      <div class="field"><label for="fnote">Коротко о задаче</label><textarea id="fnote" name="note" placeholder="Например: 25 позиций меню кулинарии, есть прайсы поставщиков"></textarea></div>
+      <button class="btn coral" type="submit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        Сформировать заявку
+      </button>
+      <div class="form-msg" id="formMsg"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Шеф-консультант · меню, ТТК, фудкост</span>
+    <span>Самозанятый · Буниц Денис Владимирович · ИНН 502913634565 · <a href="oferta.html" target="_blank" rel="noopener">Договор (оферта)</a></span>
+    <span>+7 977 591-55-56 · MAX</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- калькулятор фудкоста ---------- */
+var DEFAULT_ROWS = [
+  {name:"Куриное филе", price:320, g:120},
+  {name:"Сливки 20%", price:380, g:40},
+  {name:"Соль, специи", price:150, g:5}
+];
+var tbody = document.getElementById('rows');
+var fcInput = document.getElementById('fc');
+var costEl = document.getElementById('cost'), priceEl = document.getElementById('price');
+var marginEl = document.getElementById('margin'), fcActEl = document.getElementById('gval');
+var fcvEl = document.getElementById('fcv'), gfg = document.getElementById('gfg'), gtext = document.getElementById('gtext');
+var CIRC = 314.16;
+var lastResult = null;
+
+function escAttr(v){ return String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+function num(v){ var n = parseFloat(String(v).replace(',', '.')); return isFinite(n) && n > 0 ? n : 0; }
+function money(n){ return n.toLocaleString('ru-RU', {minimumFractionDigits:0, maximumFractionDigits:0}) + ' ₽'; }
+function fmt2(n){ return n.toFixed(2).replace('.', ','); }
+
+function addRow(data){
+  var d = data || {name:'', price:'', g:''};
+  var tr = document.createElement('tr');
+  tr.innerHTML =
+    '<td><input class="in-name" type="text" placeholder="Название" value="' + escAttr(d.name) + '"></td>' +
+    '<td><input class="in-price" type="number" inputmode="decimal" min="0" step="1" placeholder="0" value="' + escAttr(d.price) + '" oninput="calc()"></td>' +
+    '<td><input class="in-g" type="number" inputmode="numeric" min="0" step="1" placeholder="0" value="' + escAttr(d.g) + '" oninput="calc()"></td>' +
+    '<td><button class="del" type="button" title="Удалить" onclick="delRow(this)">×</button></td>';
+  tbody.appendChild(tr);
+  calc();
+}
+function delRow(btn){
+  var tr = btn.closest('tr');
+  if (tbody.children.length > 1) { tbody.removeChild(tr); }
+  else { tr.querySelectorAll('input').forEach(function(i){ i.value=''; }); }
+  calc();
+}
+
+function calc(){
+  var total = 0;
+  tbody.querySelectorAll('tr').forEach(function(tr){
+    var p = num(tr.querySelector('.in-price').value);
+    var g = num(tr.querySelector('.in-g').value);
+    total += p * g / 1000;
+  });
+  var fc = num(fcInput.value) || 30;
+  fcvEl.textContent = fc + ' %';
+  costEl.textContent = total > 0 ? fmt2(total) + ' ₽' : '—';
+  if (total > 0){
+    var raw = total / (fc / 100);
+    var price = Math.ceil(raw / 10) * 10;
+    var margin = price - total;
+    var act = total / price * 100;
+    priceEl.textContent = money(price);
+    marginEl.textContent = money(margin);
+    fcActEl.textContent = act.toFixed(1).replace('.', ',') + ' %';
+
+    var frac = Math.min(act, 60) / 60;
+    gfg.style.strokeDashoffset = String(CIRC * (1 - frac));
+    var col = '#2f8f5b', txt = '<b>Зелёная зона</b> — фудкост в норме (до 30 %).';
+    if (act > 30 && act <= 35){ col = '#c9a227'; txt = '<b>Жёлтая зона</b> — допустимо, но есть куда расти.'; }
+    else if (act > 35 && act <= 40){ col = '#d9822b'; txt = '<b>Оранжевая зона</b> — фудкост высоковат, пересмотрите закладку.'; }
+    else if (act > 40){ col = '#b8453a'; txt = '<b>Красная зона</b> — фудкост выше 40 %, нужна правка цены или состава.'; }
+    gfg.style.stroke = col;
+    gtext.innerHTML = txt;
+    lastResult = {total:total, price:price, margin:margin, act:act};
+  } else {
+    priceEl.textContent = '—'; marginEl.textContent = '—'; fcActEl.textContent = '—';
+    gfg.style.strokeDashoffset = String(CIRC);
+    gtext.innerHTML = 'Введите продукты слева —<br>шкала покажет зону фудкоста.';
+    lastResult = null;
+  }
+}
+
+function toast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._tm); t._tm = setTimeout(function(){ t.classList.remove('show'); }, 2400);
+}
+
+function copyResult(){
+  if (!lastResult){ toast('Сначала заполните состав блюда'); return; }
+  var lines = ['Расчёт фудкоста', ''];
+  tbody.querySelectorAll('tr').forEach(function(tr){
+    var n = tr.querySelector('.in-name').value || 'продукт';
+    var p = num(tr.querySelector('.in-price').value), g = num(tr.querySelector('.in-g').value);
+    if (p > 0 && g > 0) lines.push('- ' + n + ': ' + p + ' ₽/кг × ' + g + ' г = ' + fmt2(p * g / 1000) + ' ₽');
+  });
+  lines.push('');
+  lines.push('Себестоимость: ' + fmt2(lastResult.total) + ' ₽');
+  lines.push('Цена порции: ' + money(lastResult.price));
+  lines.push('Маржа: ' + money(lastResult.margin));
+  lines.push('Фудкост: ' + lastResult.act.toFixed(1).replace('.', ',') + ' %');
+  var text = lines.join('\n');
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast('Расчёт скопирован в буфер обмена'); }, function(){ fallbackCopy(text); });
+  } else { fallbackCopy(text); }
+}
+function fallbackCopy(text){
+  var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); toast('Расчёт скопирован в буфер обмена'); } catch(e){ toast('Не удалось скопировать'); }
+  document.body.removeChild(ta);
+}
+
+/* ---------- форма заявки ---------- */
+var form = document.getElementById('leadForm');
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  var name = document.getElementById('fname').value.trim();
+  var contact = document.getElementById('fcontact').value.trim();
+  var task = document.getElementById('ftask').value;
+  var mess = document.getElementById('fmess').value;
+  var note = document.getElementById('fnote').value.trim();
+  var msg = document.getElementById('formMsg');
+  if (!name || !contact){
+    msg.className = 'form-msg show';
+    msg.innerHTML = 'Укажите имя и контакт для связи — без них не получится ответить.';
+    return;
+  }
+  var text = 'Заявка: ' + task + '\nИмя: ' + name + '\nКонтакт: ' + contact + '\nОтветить в: ' + mess + (note ? '\nКомментарий: ' + note : '');
+  if (navigator.clipboard && navigator.clipboard.writeText){ try { navigator.clipboard.writeText(text); } catch(e){} }
+  msg.className = 'form-msg show';
+  msg.innerHTML = 'Заявка сформирована и скопирована. Отправьте её в <a href="https://max.ru/" target="_blank" rel="noopener">MAX</a> на номер <b>+7 977 591-55-56</b> или <a href="tel:+79775915556">позвоните</a> — отвечу с оценкой в течение дня.';
+  toast('Заявка сформирована');
+});
+document.querySelectorAll('.field input').forEach(function(inp){
+  inp.addEventListener('input', function(){ var m = document.getElementById('formMsg'); if (m.classList.contains('show')) m.classList.remove('show'); });
+});
+
+DEFAULT_ROWS.forEach(addRow);
+</script>
+<script>
+/* ---------- анимированная лента-объяснялка ---------- */
+(function(){
+  var track = document.getElementById('expTrack');
+  if (!track) return;
+  var slides = track.children, dots = document.querySelectorAll('.exp-dot');
+  var n = slides.length, i = 0, timer = null;
+  function go(k){
+    i = (k % n + n) % n;
+    track.style.transform = 'translateX(' + (-i * 100) + '%)';
+    for (var j = 0; j < dots.length; j++) dots[j].classList.toggle('on', j === i);
+  }
+  function stop(){ if (timer) { clearInterval(timer); timer = null; } }
+  function start(){ stop(); timer = setInterval(function(){ go(i + 1); }, 4200); }
+  for (var k = 0; k < dots.length; k++){
+    dots[k].addEventListener('click', function(){
+      var idx = Array.prototype.indexOf.call(dots, this);
+      go(idx); start();
+    });
+  }
+  var box = document.getElementById('explainer');
+  box.addEventListener('mouseenter', stop);
+  box.addEventListener('mouseleave', start);
+  go(0); start();
+})();
+/* ---------- галерея: вкладки и лайтбокс ---------- */
+(function(){
+  var tabs = document.querySelectorAll('.gal-tab');
+  var panels = document.querySelectorAll('.gal-panel');
+  for (var i = 0; i < tabs.length; i++){
+    (function(t){
+      t.addEventListener('click', function(){
+        for (var j = 0; j < tabs.length; j++) tabs[j].classList.remove('on');
+        t.classList.add('on');
+        var g = t.getAttribute('data-g');
+        for (var k = 0; k < panels.length; k++){
+          panels[k].classList.toggle('on', panels[k].getAttribute('data-p') === g);
+        }
+      });
+    })(tabs[i]);
+  }
+  var lb = document.createElement('div');
+  lb.className = 'lightbox';
+  lb.innerHTML = '<button class="x" aria-label="Закрыть">×</button><img alt="">';
+  document.body.appendChild(lb);
+  var lbImg = lb.querySelector('img');
+  document.addEventListener('click', function(e){
+    var ph = e.target && e.target.closest ? e.target.closest('.gphoto, .car-pic') : null;
+    if (ph){ lbImg.src = ph.querySelector('img').src; lb.classList.add('on'); return; }
+    if (e.target === lb || (e.target.classList && e.target.classList.contains('x'))) lb.classList.remove('on');
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') lb.classList.remove('on'); });
+})();
+/* ---------- карусель проектов ---------- */
+(function(){
+  var car = document.getElementById('worksCar');
+  if (!car) return;
+  var track = document.getElementById('carTrack');
+  var slides = track.children, n = slides.length, i = 0, timer = null;
+  var dotsBox = document.getElementById('carDots');
+  for (var d = 0; d < n; d++){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'car-dot' + (d === 0 ? ' on' : '');
+    b.setAttribute('aria-label', 'Проект ' + (d + 1));
+    (function(idx){ b.addEventListener('click', function(){ go(idx); start(); }); })(d);
+    dotsBox.appendChild(b);
+  }
+  var dots = dotsBox.children;
+  function go(k){
+    i = (k % n + n) % n;
+    track.style.transform = 'translateX(' + (-i * 100) + '%)';
+    for (var j = 0; j < dots.length; j++) dots[j].classList.toggle('on', j === i);
+  }
+  function stop(){ if (timer) { clearInterval(timer); timer = null; } }
+  function start(){ stop(); timer = setInterval(function(){ go(i + 1); }, 6000); }
+  document.getElementById('carPrev').addEventListener('click', function(){ go(i - 1); start(); });
+  document.getElementById('carNext').addEventListener('click', function(){ go(i + 1); start(); });
+  car.addEventListener('mouseenter', stop);
+  car.addEventListener('mouseleave', start);
+  go(0); start();
+})();
+/* ---------- карусель примеров ТТК ---------- */
+(function(){
+  var box = document.getElementById('ttkCar');
+  if (!box) return;
+  var track = document.getElementById('ttkTrack');
+  var slides = track.children, n = slides.length, i = 0, timer = null;
+  var dotsBox = document.getElementById('ttkDots');
+  for (var d = 0; d < n; d++){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'ttk-dot' + (d === 0 ? ' on' : '');
+    b.setAttribute('aria-label', 'Пример ' + (d + 1));
+    (function(idx){ b.addEventListener('click', function(){ go(idx); start(); }); })(d);
+    dotsBox.appendChild(b);
+  }
+  var dots = dotsBox.children;
+  function go(k){
+    i = (k % n + n) % n;
+    track.style.transform = 'translateX(' + (-i * 100) + '%)';
+    for (var j = 0; j < dots.length; j++) dots[j].classList.toggle('on', j === i);
+  }
+  function stop(){ if (timer) { clearInterval(timer); timer = null; } }
+  function start(){ stop(); timer = setInterval(function(){ go(i + 1); }, 5000); }
+  document.getElementById('ttkPrev').addEventListener('click', function(){ go(i - 1); start(); });
+  document.getElementById('ttkNext').addEventListener('click', function(){ go(i + 1); start(); });
+  box.addEventListener('mouseenter', stop);
+  box.addEventListener('mouseleave', start);
+  go(0); start();
+})();
+</script>
+</body>
+</html>
