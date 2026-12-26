@@ -241,6 +241,10 @@
   .ttk-price span{font-size:13px;color:var(--muted);flex:1}
   .ttk-price strong{font-family:var(--display);font-size:26px;color:var(--emerald);font-weight:700}
 
+  .review-cta{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:var(--paper);border:2px solid var(--deep);border-radius:22px;padding:24px 28px;box-shadow:0 8px 0 rgba(7,43,32,.9)}
+  .review-cta b{font-family:var(--display);font-size:22px;color:var(--emerald);display:block}
+  .review-cta span{font-size:14px;color:var(--muted)}
+
   /* ---------- pay ---------- */
   .paygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   .paycard{display:flex;flex-direction:column;gap:8px;background:var(--paper);border:2px solid var(--deep);border-radius:22px;padding:26px 24px;box-shadow:0 8px 0 rgba(7,43,32,.9)}
@@ -1098,6 +1102,21 @@
   </div>
 </section>
 
+<!-- ================= REVIEWS ================= -->
+<section id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker">Отзывы</div>
+    <h2 class="h2">Оставить <span class="hl">отзыв</span></h2>
+    <p class="sub">Работали со мной? Напишите пару слов: что делали и что получилось. Имя и город — как удобно, можно без названия заведения. Отзыв появится на сайте после проверки.</p>
+    <div class="review-cta">
+      <div>
+        <b>Форма займёт 1 минуту</b>
+        <span>Имя · город (необязательно) · оценка 1–5 · текст отзыва</span>
+      </div>
+      <a class="btn coral" href="https://forms.yandex.ru/u/6b2fb4da974ab2562cb033c1/" target="_blank" rel="noopener">Оставить отзыв →</a>
+    </div>
+  </div>
+</section>
 <!-- ================= PAY ================= -->
 <section id="pay" style="padding-top:0">
   <div class="wrap">
