@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Шеф-консультант — меню, ТТК и фудкост для вашего заведения</title>
 <meta name="description" content="Удалённо: разработка меню, технологические карты, расчёт себестоимости и фудкоста, аудит кухни. Шеф-повар с практикой действующего производства.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="og-image.jpg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Шеф-консультант">
+<meta property="og:title" content="Шеф-консультант — меню, ТТК и фудкост для вашего заведения">
+<meta property="og:description" content="Разработка меню, технологические карты (ТТК), расчёт себестоимости и фудкоста, аудит кухни. Удалённо, по всей России.">
+<meta property="og:url" content="https://denbunits.github.io/shef-consultant/">
+<meta property="og:image" content="https://denbunits.github.io/shef-consultant/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Шеф-консультант — меню, ТТК и фудкост">
+<meta name="twitter:description" content="Меню, ТТК, себестоимость и фудкост для кафе, кулинарий и ресторанов.">
+<meta name="twitter:image" content="https://denbunits.github.io/shef-consultant/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -376,6 +390,10 @@
   .field label{display:block;font-size:12.5px;color:var(--muted);letter-spacing:.04em;margin-bottom:6px;font-weight:800}
   .field input,.field select,.field textarea{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px;font:15px var(--body);background:#fff;color:var(--ink)}
   .field textarea{min-height:74px;resize:vertical}
+  .field-consent{margin-top:2px}
+  .field .consent{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:#43524b;font-weight:600;cursor:pointer;line-height:1.35}
+  .field .consent input{width:18px;height:18px;margin:1px 0 0;padding:0;flex:none;accent-color:var(--coral)}
+  .field .consent a{color:var(--emerald);font-weight:800;text-decoration:underline}
   .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,183,46,.3)}
   .form .btn{width:100%;margin-top:4px}
   .form-msg{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--mint);border:2px solid #9fd3b6;font-size:13.5px;color:#1e4a33}
@@ -1151,6 +1169,12 @@
         </select>
       </div>
       <div class="field"><label for="fnote">Коротко о задаче</label><textarea id="fnote" name="note" placeholder="Например: 25 позиций меню кулинарии, есть прайсы поставщиков"></textarea></div>
+      <div class="field field-consent">
+        <label class="consent">
+          <input type="checkbox" id="fconsent">
+          <span>Согласен на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a></span>
+        </label>
+      </div>
       <button class="btn coral" type="submit">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
         Сформировать заявку
@@ -1163,7 +1187,7 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Шеф-консультант · меню, ТТК, фудкост</span>
-    <span>Самозанятый · Буниц Денис Владимирович · ИНН 502913634565 · <a href="oferta.html" target="_blank" rel="noopener">Договор (оферта)</a></span>
+    <span>Самозанятый · Буниц Денис Владимирович · ИНН 502913634565 · <a href="oferta.html" target="_blank" rel="noopener">Договор (оферта)</a> · <a href="privacy.html" target="_blank" rel="noopener">Политика ПД</a></span>
     <span>+7 977 591-55-56 · MAX</span>
   </div>
 </footer>
@@ -1287,6 +1311,11 @@ form.addEventListener('submit', function(e){
   if (!name || !contact){
     msg.className = 'form-msg show';
     msg.innerHTML = 'Укажите имя и контакт для связи — без них не получится ответить.';
+    return;
+  }
+  if (!document.getElementById('fconsent').checked){
+    msg.className = 'form-msg show';
+    msg.innerHTML = 'Поставьте галочку согласия на обработку персональных данных.';
     return;
   }
   var text = 'Заявка: ' + task + '\nИмя: ' + name + '\nКонтакт: ' + contact + '\nОтветить в: ' + mess + (note ? '\nКомментарий: ' + note : '');
