@@ -470,7 +470,37 @@
     .sticker b{font-size:14px}
     .rot{width:92px;height:92px;top:-16px}
   }
-</style>
+
+  /* ===== ДИЗАЙН-СИСТЕМА: спокойнее, B2B ===== */
+  :root{
+    --coral:#b25f37; --coral-2:#c47a52; --butter:#f6efdc; --peach:#f1e8d9;
+    --mint:#e6eee8; --sky:#e7eeed; --gold-2:#e9c96a;
+    --shadow-sm:0 10px 26px rgba(7,43,32,.10);
+  }
+  .kicker{transform:none;background:transparent;color:var(--emerald);border:1px solid rgba(12,68,51,.3);font-weight:800}
+  .hero .kicker,.calc-section .kicker{background:transparent;color:var(--gold-2);border-color:rgba(242,183,46,.55)}
+  .cta .kicker{background:var(--deep);color:var(--gold-2);border-color:var(--deep)}
+  .h2{font-size:40px}
+  .hero h1{font-size:56px}
+  .h2 .hl::after{height:10px;bottom:4px;background:rgba(242,183,46,.55);opacity:1;transform:none;border-radius:4px}
+  .task,.card,.step,.exp,.car-slide,.ttk-price,.paycard,.photoband,.ttk-list,.gal-tab,.review-cta,.car-arrow,.gphoto{box-shadow:var(--shadow-sm)}
+  .task,.card{transform:none}
+  .task:hover,.card:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(7,43,32,.14)}
+  .guild:hover{transform:none;box-shadow:0 12px 0 rgba(7,43,32,.9),0 26px 50px rgba(7,43,32,.24)}
+  .guild .g-k{transform:none}
+  .btn.coral,.btn.coral:hover,.btn.coral:active{box-shadow:none;transform:none}
+  .btn.gold{box-shadow:none}
+  .car-txt .btn.coral{background:transparent;color:var(--emerald);border:1.5px solid var(--emerald);box-shadow:none;padding:9px 16px;font-size:14px}
+  .car-txt .btn.coral:hover{background:rgba(12,68,51,.06)}
+  .doc-open{display:inline-block;margin-top:10px;font-size:13px;color:var(--emerald);font-weight:700;text-decoration:underline}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  @media (max-width:620px){
+    body{background-image:radial-gradient(rgba(12,68,51,.06) 1px, transparent 1px);background-size:22px 22px}
+    .h2{font-size:30px}
+    .hero h1{font-size:34px}
+    .btn{padding:13px 22px}
+    .task,.card,.step,.exp,.car-slide,.ttk-price,.paycard,.photoband,.ttk-list,.review-cta{box-shadow:0 6px 18px rgba(7,43,32,.12)}
+  }</style>
 </head>
 <body>
 
