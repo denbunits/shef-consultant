@@ -500,6 +500,31 @@
     .hero h1{font-size:34px}
     .btn{padding:13px 22px}
     .task,.card,.step,.exp,.car-slide,.ttk-price,.paycard,.photoband,.ttk-list,.review-cta{box-shadow:0 6px 18px rgba(7,43,32,.12)}
+  }
+  /* ===== НОВЫЙ HERO (вариант 2: изумруд + золото + график) ===== */
+  .hero2{background:radial-gradient(900px 500px at 88% -10%, #14563f 0%, transparent 60%), linear-gradient(150deg,#072b20,#0c4433 60%,#082f24);color:#f2edde;padding:64px 0 72px;position:relative;overflow:hidden}
+  .hero2-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+  .hero2-k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2,#e9c96a);font-weight:800;margin-bottom:16px}
+  .hero2 h1{font-family:var(--display);font-size:56px;line-height:1.05;color:#fff;margin:0 0 18px}
+  .hero2 h1 em{color:#e9c96a;font-style:italic}
+  .hero2 p{font-size:18px;color:#c8c1ac;max-width:540px;margin:0 0 26px}
+  .hero2-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+  .hero2-ghost{border:1.5px solid rgba(233,201,106,.6);color:#f0e7cf;background:transparent}
+  .hero2-ghost:hover{background:rgba(233,201,106,.12)}
+  .hero2-chips{display:flex;gap:10px;flex-wrap:wrap}
+  .hero2-chips span{display:inline-flex;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(255,255,255,.07);border:1px solid rgba(233,201,106,.35);color:#e8dfc7}
+  .hero2-chart{background:rgba(255,255,255,.05);border:1px solid rgba(233,201,106,.35);border-radius:16px;padding:24px 26px}
+  .hero2-chart h4{margin:0 0 2px;font:700 12px var(--body);letter-spacing:.14em;text-transform:uppercase;color:#e9c96a}
+  .hero2-big{font-family:var(--display);font-size:56px;line-height:1;margin:0 0 10px;color:#fff}
+  .hero2-big small{font-size:20px;color:#e9c96a}
+  .hero2-chart svg{display:block;width:100%;height:auto}
+  .hero2-legend{display:flex;gap:18px;font-size:12px;color:#bdb6a1;margin-top:10px;flex-wrap:wrap}
+  .hero2-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+  @media (max-width:900px){
+    .hero2{padding:40px 0 48px}
+    .hero2-grid{grid-template-columns:1fr;gap:30px}
+    .hero2 h1{font-size:38px}
+    .hero2-big{font-size:44px}
   }</style>
 </head>
 <body>
@@ -529,32 +554,37 @@
   </div>
 </header>
 
-<section class="hero" id="top">
+<section class="hero2" id="top">
   <div class="wrap">
-    <div class="hero-grid">
+    <div class="hero2-grid">
       <div>
-        <div class="kicker">Удалённый шеф-консультант</div>
-        <h1>Меню, ТТК и фудкост,<br>которые <span class="u">работают<svg viewBox="0 0 200 14" preserveAspectRatio="none"><path d="M3 9 C40 2, 70 12, 105 7 S170 3, 197 8" fill="none" stroke="#ff6b3d" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
-        <p class="lead">Помогаю общепиту удалённо: обновляю меню, считаю себестоимость и фудкост, оформляю технологические карты. Без остановки смены и лишних созвонов — результат в документах.</p>
-        <div class="btns">
-          <a class="btn coral" href="#tasks">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            Выбрать задачу
-          </a>
-          <a class="btn ghost" href="#calc">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8M8 11h2M12 11h2M16 11h.01M8 15h2M12 15h2M16 15h.01M8 18h6"/></svg>
-            Посчитать фудкост
-          </a>
+        <div class="hero2-k">Удалённый шеф-консультант · по всей России</div>
+        <h1>Меню, ТТК и фудкост,<br>которые <em>работают</em></h1>
+        <p>Меню, технологические карты и расчёт себестоимости для кафе, кулинарий и ресторанов. Удалённо, по всей России. Документы, по которым повар готовит, а бухгалтер считает.</p>
+        <div class="hero2-btns">
+          <a class="btn gold" href="#contact">Оставить задачу</a>
+          <a class="btn hero2-ghost" href="#calc">Рассчитать фудкост</a>
         </div>
-        <div class="chips">
-          <span class="chip"><b>3 дня</b> — пакет ТТК</span>
-          <span class="chip"><b>25–35 %</b> — целевой фудкост</span>
-          <span class="chip"><b>100 %</b> — удалённо</span>
+        <div class="hero2-chips">
+          <span>3 дня — пакет ТТК</span>
+          <span>25–35 % — целевой фудкост</span>
+          <span>Член гильдии шеф-поваров России</span>
         </div>
       </div>
-
-      <div class="hero-visual">
-        <div class="blob"><img src="concepts/hero-3.jpg" alt="Ресторанная подача блюда на изумрудной тарелке"></div>
+      <div class="hero2-chart">
+        <h4>Фудкост меню · норма</h4>
+        <div class="hero2-big">25–35 <small>%</small></div>
+        <svg viewBox="0 0 460 150" preserveAspectRatio="none">
+          <line x1="0" y1="40" x2="460" y2="40" stroke="rgba(233,201,106,.25)" stroke-dasharray="4 5"/>
+          <line x1="0" y1="90" x2="460" y2="90" stroke="rgba(233,201,106,.25)" stroke-dasharray="4 5"/>
+          <polyline points="0,120 70,96 140,104 210,70 280,78 350,44 420,52 460,30" fill="none" stroke="#e9c96a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="350" cy="44" r="5" fill="#e9c96a"/>
+        </svg>
+        <div class="hero2-legend">
+          <span><i style="background:#e9c96a"></i>фудкост по позициям</span>
+          <span><i style="background:#8fb9a6"></i>цель 30 %</span>
+          <span><i style="background:#7d8b84"></i>цена</span>
+        </div>
       </div>
     </div>
   </div>
